@@ -1,0 +1,10 @@
+Pon aquí tus fotos con estos nombres exactos:
+
+  foto1.jpg
+  foto2.jpg
+  foto3.jpg
+  foto4.jpg
+
+Si tienes menos fotos, no pasa nada: las que falten simplemente no aparecen.
+Si no pones ninguna, la página se salta la parte de fotos.
+El texto debajo de cada foto se cambia en js/datos.js
