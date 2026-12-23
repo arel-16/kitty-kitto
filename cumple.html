@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Feliz cumpleaños, mi Mandarina 🎂</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Dancing+Script:wght@600;700&family=Noto+Color+Emoji&family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/estilos.css" />
+  <link rel="stylesheet" href="css/cumple.css" />
+</head>
+<body>
+  <div id="cielo"></div>
+  <div id="particulas"></div>
+
+  <!-- 0 · Regalo de entrada -->
+  <section class="escena activa" id="c-inicio">
+    <p class="pequeno aparece">Hoy es un día muy especial…</p>
+    <button class="regalo" id="btn-regalo" aria-label="Abrir el regalo">
+      <span class="regalo-tapa"><span class="regalo-mono">🎀</span></span>
+      <span class="regalo-caja"></span>
+    </button>
+    <p class="pista aparece" style="--r: .6s">Toca el regalo 🎁</p>
+  </section>
+
+  <!-- 1 · 23 vueltas al sol -->
+  <section class="escena" id="c-feliz">
+    <p class="pequeno fecha">✦ 23 de diciembre ✦</p>
+    <div class="orbita" id="orbita">
+      <div class="anillo"></div>
+      <div class="sol"></div>
+      <div class="planeta" id="planeta"><span class="planeta-anillo"></span><span class="planeta-mono">🎀</span></div>
+    </div>
+    <p class="vueltas" id="vueltas"><b id="num-vueltas">0</b> <span id="txt-vueltas">vueltas al sol</span></p>
+    <h1 class="nombre-astral" id="c-nombre"></h1>
+    <p class="frase-astral" id="frase-1">Hoy completas <b>23 vueltas al sol</b> ☀️</p>
+    <p class="frase-astral" id="frase-2">y yo tengo la suerte de que existas en mi universo 🩷</p>
+    <button class="siguiente tarde" id="sig-feliz">Tengo algo para ti 👉</button>
+  </section>
+
+  <!-- 2 · Pastel -->
+  <section class="escena" id="c-pastel">
+    <h2 class="cursiva grande" id="pastel-titulo">Pide un deseo… y sopla 🎂</h2>
+    <div class="pastel" id="pastel">
+      <div class="velas" id="velas"></div>
+      <div class="piso piso-arriba"><span class="mini-mandarina m1"></span><span class="mini-mandarina m2"></span></div>
+      <div class="piso piso-abajo"><span class="lazo">🎀</span></div>
+      <div class="plato"></div>
+    </div>
+    <div class="soplar">
+      <button class="siguiente" id="btn-mic">🎤 Soplar de verdad</button>
+      <p class="pista" id="pista-velas">o toca las velitas</p>
+    </div>
+    <button class="siguiente oculto" id="sig-pastel">Sigue 👉</button>
+  </section>
+
+  <!-- 3 · Vales -->
+  <section class="escena" id="c-vales">
+    <h2 class="cursiva grande">Tus regalitos 🎁</h2>
+    <p class="pista">Abre cada uno</p>
+    <div class="vales" id="vales"></div>
+    <button class="siguiente oculto" id="sig-vales">Sigue 👉</button>
+  </section>
+
+  <!-- 4 · Mensaje -->
+  <section class="escena" id="c-mensaje">
+    <button class="sobre" id="sobre" aria-label="Abrir el mensaje">
+      <span class="sobre-tapa"></span>
+      <span class="sobre-sello">🎂</span>
+      <span class="sobre-texto">Para mi cumpleañera</span>
+    </button>
+    <p class="pista" id="pista-sobre">Ábrelo 💌</p>
+    <article class="carta" id="carta"></article>
+  </section>
+
+  <!-- 5 · Final -->
+  <section class="escena" id="c-final">
+    <h2 class="cursiva gigante">¡Feliz cumpleaños, mi amor! 🩷</h2>
+    <p class="subtitulo">Que todos tus deseos se cumplan, <span class="rosa">Araceli</span> 🎀</p>
+    <p class="pequeno">— y que yo esté en cada uno de tus cumpleaños —</p>
+    <div class="botones-final">
+      <button class="siguiente" id="btn-repetir">Ver otra vez 🔁</button>
+      <a class="siguiente secundario" href="index.html">🍊 Nuestro primer mes</a>
+    </div>
+  </section>
+
+  <button id="btn-musica" class="btn-musica oculto" aria-label="Música">🔊</button>
+
+  <script src="js/cumple-datos.js"></script>
+  <script src="js/cumple.js"></script>
+</body>
+</html>
