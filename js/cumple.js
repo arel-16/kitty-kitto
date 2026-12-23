@@ -146,8 +146,21 @@
     if (audio) return;
     audio = new (window.AudioContext || window.webkitAudioContext)();
     master = audio.createGain();
-    master.gain.value = 0.55;
+    master.gain.value = silencio ? 0 : 0.55;
     master.connect(audio.destination);
+  }
+  // Si el celular dejó el sonido pausado, cualquier toque lo reanuda
+  document.addEventListener("pointerdown", () => { if (audio && audio.state !== "running") audio.resume(); }, true);
+  // Después de usar el micrófono, el celular queda en "modo llamada" (sonido bajito o por el auricular).
+  // Aquí lo devolvemos al parlante normal.
+  async function restaurarAudio() {
+    try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
+    if (navigator.audioSession) { await audio.resume(); return; } // iPhone: basta con esto
+    // Android: creamos un sonido nuevo, ya sin el modo llamada
+    try { await audio.close(); } catch (e) {}
+    audio = null;
+    iniciarAudio();
+    try { await audio.resume(); } catch (e) {}
   }
   const F = { G4: 392, A4: 440, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99 };
   const MELODIA = [
@@ -319,10 +332,10 @@
     v.classList.add("apagada");
     if (!velas.querySelector(".vela:not(.apagada)")) celebrar();
   }
-  function celebrar() {
+  async function celebrar() {
     if (celebrado) return;
     celebrado = true;
-    detenerMic();
+    await detenerMic();
     $("#pastel").classList.remove("viento");
     $("#pastel-titulo").textContent = "¡Tu deseo se va a cumplir! ✨";
     $(".soplar").classList.add("oculto");
@@ -338,11 +351,12 @@
   }
 
   // Soplar al micrófono
-  let mic = null, micLoop = null;
+  let mic = null, micLoop = null, micSrc = null;
   async function escucharSoplido() {
     const soplar = $(".soplar");
     try {
       iniciarAudio(); await audio.resume();
+      try { if (navigator.audioSession) navigator.audioSession.type = "play-and-record"; } catch (e) {}
       mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
     } catch (e) {
       $("#pista-velas").textContent = "No pude usar el micrófono, toca las velitas 🕯️";
@@ -352,7 +366,7 @@
     soplar.classList.add("escuchando");
     $("#btn-mic").textContent = "🎤 Sopla fuerte…";
     $("#pista-velas").textContent = "o toca las velitas";
-    const src = audio.createMediaStreamSource(mic);
+    const src = (micSrc = audio.createMediaStreamSource(mic));
     const an = audio.createAnalyser();
     an.fftSize = 1024;
     src.connect(an);
@@ -400,9 +414,13 @@
   }
   function detenerMic() {
     cancelAnimationFrame(micLoop);
+    const usado = !!mic;
+    try { micSrc?.disconnect(); } catch (e) {}
+    micSrc = null;
     mic?.getTracks().forEach((t) => t.stop());
     mic = null;
     $(".soplar").classList.remove("escuchando");
+    if (usado) return restaurarAudio();
   }
   $("#btn-mic").addEventListener("click", escucharSoplido);
 
